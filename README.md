@@ -1,16 +1,71 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# Document Scanner (CMP Kotlin Multiplatform)
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+A powerful, cross-platform **Document Scanner** built with **Compose Multiplatform (CMP)** to share UI and core logic between **Android** and **iOS**. This open-source project allows users to effortlessly scan documents using their device's camera, providing a seamless and high-quality experience on both platforms.
 
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+Provides fast, accurate, and offline-capable document capture while leveraging the best native scanning technologies on each platform.
+
+---
+
+## Features ✨
+- **Cross-Platform UI**: A single codebase for a consistent, modern UI on both Android and iOS, powered by Compose Multiplatform.
+
+- **High-Quality Scanning**: Leverages native platform APIs for sharp, high-quality document capture.
+
+- **Automatic Edge Detection & Cropping**: Intelligent algorithms automatically detect the document's boundaries for a perfect crop every time.
+
+- **Offline-First**: All scanning and processing are done on-device, ensuring the app works perfectly without an internet connection.
+
+---
+
+## Technology Stack 🛠️
+This project showcases the power of Kotlin Multiplatform by sharing UI and logic, while using platform-specific integrations for the core document scanning functionality to achieve optimal performance.
+
+### Shared
+- **Kotlin Multiplatform (CMP)** – Shared business logic, data models, and utilities.
+
+### Android
+- **Language**: Kotlin
+- **Scanning API**: [ML Kit Document Scanner](https://developers.google.com/ml-kit/vision/doc-scanner)
+- **Minimum API**: 24 (Nougat)
+
+### iOS
+- **Language**: Swift (with Kotlin/Native integration)
+- **Scanning API**: [VisionKit](https://developer.apple.com/documentation/visionkit)
+- **Minimum iOS**: 13+
 
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+## Contributing
+
+Contributions are welcome! Please follow these steps:
+
+- Fork the repository.
+- Create a new branch (git checkout -b feature-branch).
+- Commit your changes (git commit -m 'Add some feature').
+- Push to the branch (git push origin feature-branch).
+- Open a pull request.
+
+## 👤 Developed By
+
+<table>
+<tr>
+<td width="130" valign="top">
+<a href="https://x.com/waqas028?s=08" target="_blank">
+  <img src="https://github.com/user-attachments/assets/99199ad1-a69d-4ceb-8599-e495a1ed937b" width="110" style="border-radius:12px;">
+</a>
+</td>
+<td valign="middle">
+
+**Muhammad Waqas**  
+
+[![Email](https://img.shields.io/badge/Email-waqaswaseem679@gmail.com-D14836?style=flat&logo=gmail&logoColor=white)](mailto:waqaswaseem679@gmail.com)  
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/muhammad-waqas-4399361a3)  
+[![GitHub](https://img.shields.io/badge/GitHub-waqas028-181717?style=flat&logo=github&logoColor=white)](https://github.com/waqas028)  
+[![Twitter](https://img.shields.io/badge/Twitter-@waqas028-000000?style=flat&logo=x&logoColor=white)](https://x.com/waqas028?s=08)  
+[![Skype](https://img.shields.io/badge/Skype-live%3Awaqasyaqeen420-00AFF0?style=flat&logo=skype&logoColor=white)](https://join.skype.com/invite/p4ckdyAOrsCs)  
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-Chat-25D366?style=flat&logo=whatsapp&logoColor=white)](https://wa.me/+923045593294)  
+[![Google Developer](https://img.shields.io/badge/Google%20Developer-Profile-4285F4?style=flat&logo=google&logoColor=white)](https://g.dev/MuhammadWaqasDev)  
+
+</td>
+</tr>
+</table>
+
