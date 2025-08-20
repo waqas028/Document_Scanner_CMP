@@ -25,6 +25,115 @@ https://github.com/user-attachments/assets/9465cf57-d5ae-40a5-aac6-246a90f47f1b
 
 ---
 
+# Expect Fun in Comman Module
+```kotlin
+@Composable
+expect fun ScanDocument(onResult: (Result<ImageBitmap>) -> Unit)
+```
+# android moduel 
+```kotlin
+@Composable
+fun ScanAndroidDocument(onResult: (Uri) -> Unit){
+    val context = LocalContext.current
+    val activity = context.getActivity()
+    val options = GmsDocumentScannerOptions.Builder()
+        .setGalleryImportAllowed(false)
+        .setPageLimit(1)
+        .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
+        .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_FULL)
+        .build()
+    val scanner = GmsDocumentScanning.getClient(options)
+    val scannerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val scanningResult = GmsDocumentScanningResult.fromActivityResultIntent(result.data)
+            scanningResult?.pages?.forEach {
+                onResult(it.imageUri)
+                Log.i("TAG", "BeneficiaryDetailsFormInfo: ML Kit Uri:${it.imageUri}")
+            }
+        }
+    }
+    if (activity != null) {
+        scanner.getStartScanIntent(activity)
+            .addOnSuccessListener { intentSender ->
+                scannerLauncher.launch(IntentSenderRequest.Builder(intentSender).build())
+            }
+            .addOnFailureListener {
+                context.showToast(it.message ?: "Ml Kit Error")
+            }
+    }
+}
+```
+# ios main module
+```kotlin
+
+@Composable
+fun IosDocumentScanner(onResult: (Result<ImageBitmap>) -> Unit){
+    var delegate by remember { mutableStateOf<DocumentScannerDelegate?>(null) }
+    val controller = VNDocumentCameraViewController()
+    val localViewController = LocalUIViewController.current
+    controller.setDelegate(
+        DocumentScannerDelegate(
+            onError = {
+                controller.dismissViewControllerAnimated(true) {}
+                val exception = when (it.code) {
+                    AVErrorApplicationIsNotAuthorizedToUseDevice -> DocumentScannerException.NotAuthorized(
+                        it.localizedDescription
+                    )
+
+                    else -> DocumentScannerException.Unknown(it.localizedDescription)
+                }
+                onResult(Result.failure(exception))
+            },
+            onCancel = {
+                println("onCancel")
+                controller.dismissViewControllerAnimated(true) {}
+            },
+            onResult = { result ->
+                println("success")
+                controller.dismissViewControllerAnimated(true) {}
+                val documents = (0..<result.pageCount.toInt()).map {
+                    val image = result.imageOfPageAtIndex(it.toULong())
+                    val bitmap = image.toImageBitmap()
+                    bitmap
+                }
+                println(documents.first())
+                if (documents.isNotEmpty()) {
+                    val firstImage = documents.first()
+                    onResult(Result.success(firstImage))
+                } else {
+                    onResult(Result.failure(DocumentScannerException.Unknown("No documents were scanned or converted.")))
+                }
+            }
+        ).also {
+            delegate = it // need to remember delegate else it is dereferenced
+        }
+    )
+    localViewController.presentViewController(controller, animated = true){}
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun NSData.toByteArray(): ByteArray {
+    val length = this.length.toInt()
+    if (length == 0) return ByteArray(0)
+    val bytes = this.bytes ?: return ByteArray(0) // Pointer to the data
+
+    return ByteArray(length).apply {
+        usePinned { pinned ->
+            memcpy(pinned.addressOf(0), bytes, this@toByteArray.length)
+        }
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun UIImage.toImageBitmap(): ImageBitmap {
+    val imageData = UIImagePNGRepresentation(this) ?: error("Could not get PNG representation of UIImage")
+    val byteArray = imageData.toByteArray() // Use the new extension function
+    val skiaImage = makeFromEncoded(byteArray)
+    return skiaImage.toComposeImageBitmap()
+}
+```
 ## Technology Stack 🛠️
 This project showcases the power of Kotlin Multiplatform by sharing UI and logic, while using platform-specific integrations for the core document scanning functionality to achieve optimal performance.
 
