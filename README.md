@@ -17,6 +17,14 @@ Provides fast, accurate, and offline-capable document capture while leveraging t
 
 ---
 
+# Android
+https://github.com/user-attachments/assets/424f0e09-58e2-4f45-81cf-987df01ab8c4
+
+# IOS
+https://github.com/user-attachments/assets/9465cf57-d5ae-40a5-aac6-246a90f47f1b
+
+---
+
 ## Technology Stack 🛠️
 This project showcases the power of Kotlin Multiplatform by sharing UI and logic, while using platform-specific integrations for the core document scanning functionality to achieve optimal performance.
 
